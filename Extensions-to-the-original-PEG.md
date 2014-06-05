@@ -29,3 +29,24 @@ Here, `A` refers to `EOLN` rule, which is defined here. Both `A` and `EOLN` belo
     EOLN <- '\n'
 
 Use `MultiGrammar` class to parse input using multiple grammars. 
+
+## Lazy Repetition
+
+PEG's repetition expression `*` is greedy. This means, that if we want to skip some part of input, we need to do it using `!` expression:
+
+    Rule <- (!Important .)* Important
+    Important <- ...
+
+To simplify this common pattern, we introduced non-greedy (or lazy) repetition expression: `*?`: 
+
+    # This...
+    Rule <- A*? B
+    # ...is equivalent to 
+    Rule <- (!B A)* B
+    
+So, the example above may be rewritten as
+
+    Rule <- .*? Important
+    Important <- ...
+    
+It is a syntax error, if there is no rule after `*?`.
