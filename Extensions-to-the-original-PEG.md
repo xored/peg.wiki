@@ -50,3 +50,23 @@ So, the example above may be rewritten as
     Important <- ...
     
 It is a syntax error, if there is no rule after `*?`.
+
+## Sparse Blocks
+
+Sparse block is a way to express common pattern, when we're only interested in certain blocks in the input and don't really bother about the rest. Like this:
+
+    Top <- (Cool1 / .../ CoolN / .)*? !.
+    Cool1 <- ...
+    ...
+    CoolN <- ...
+
+With sparse blocks, we can rewrite it like this:
+
+    Cool <- {
+       Cool1 <- ...
+       ...
+       CoolN <- ...
+    }
+    Top <- {Cool} !.
+
+The `Cool` block may be used in multiple places now. 
