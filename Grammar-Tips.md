@@ -69,7 +69,7 @@ Of course, such simple cases are easy to detect. But sometimes you may got the s
     Spacing <- ' ' / '\t' / '\n' / EOF
     EOF <- !.
 
-This grammar intended to match any input fully consists of numbers separated by whitespaces. However, the parser will hang, when the end of input is reached. It's because EOF is called inside of repetition indirectly through `Number <- Spacing <- EOF` chain. To fix it, `EOF` rule should be taken out from the loop:
+This grammar intended to match any input fully consists of numbers separated by whitespaces. However, the parser will report an infinite loop error, when the end of input is reached. It's because EOF is called inside of repetition indirectly through `Number <- Spacing <- EOF` chain. To fix it, `EOF` rule should be taken out from the loop:
 
     Numbers <- Number* EOF
     Number <- [0-9]+ / Spacing
