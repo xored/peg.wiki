@@ -24,7 +24,7 @@ To specify that parser must consume the entire input for successful match, use `
 
     EOF <- !.
 
-However, this technique must be used carefully, since it may lead to parser hang. Look at Common Pitfalls section for details.
+However, this technique must be used carefully, since it may lead to an infinite loop. Look at Common Pitfalls section for details.
 
 ## Prefer character classes over choice
 Suppose, you need to specify that a character must be `#` or `$` or `@` or `&`. You can do this using choice expression:
