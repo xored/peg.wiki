@@ -1,6 +1,6 @@
 # Getting Started
 
-First, please, read the [original PEG paper](http://pdos.csail.mit.edu/~baford/packrat/popl04/peg-popl04.pdf), at least, sections 1 and 2, which give a good overview on what PEG is and what it can. There is also a grammar for PEG syntax there, and the plugin follows this syntax. There is also a [wiki page](http://en.wikipedia.org/wiki/Parsing_expression_grammar), which can be very helpful. If you're familiar with contex-free grammars and things like BNF, you should have no trouble with understanding PEG.
+First, please, read the [original PEG paper](http://pdos.csail.mit.edu/~baford/packrat/popl04/peg-popl04.pdf), at least, sections 1 and 2, which give a good overview on what PEG is and what it can. There is also a grammar for PEG syntax there, and the parser follows this syntax. There is also a [wiki page](http://en.wikipedia.org/wiki/Parsing_expression_grammar), which can be very helpful. If you're familiar with contex-free grammars and things like BNF, you should have no trouble with understanding PEG.
 
 # General Tips
 
